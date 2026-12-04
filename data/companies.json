@@ -1,0 +1,34 @@
+{
+  "companies": [
+    {
+      "id": "demo-001",
+      "name": "Esimerkki Teollisuus Oy",
+      "industry": "Teollisuus",
+      "net_income_eur": 1400000,
+      "revenue_eur": 12000000,
+      "fiscal_year": 2025,
+      "source": "DEMODATA",
+      "large_cap": false
+    },
+    {
+      "id": "demo-002",
+      "name": "Esimerkki Palvelut Oy",
+      "industry": "Palvelut",
+      "net_income_eur": null,
+      "revenue_eur": 6700000,
+      "fiscal_year": 2025,
+      "source": "DEMODATA",
+      "large_cap": false
+    },
+    {
+      "id": "demo-003",
+      "name": "Esimerkki Rajattu Oy",
+      "industry": "Teknologia",
+      "net_income_eur": 300000,
+      "revenue_eur": 9000000,
+      "fiscal_year": 2025,
+      "source": "DEMODATA",
+      "large_cap": false
+    }
+  ]
+}

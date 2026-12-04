@@ -1,0 +1,34 @@
+{
+  "updated_at": "2026-12-04T08:05:50.083553+00:00",
+  "demo": true,
+  "companies": [
+    {
+      "id": "demo-001",
+      "name": "Esimerkki Teollisuus Oy",
+      "industry": "Teollisuus",
+      "net_income_eur": 1400000,
+      "revenue_eur": 12000000,
+      "fiscal_year": 2025,
+      "source": "DEMODATA",
+      "large_cap": false
+    },
+    {
+      "id": "demo-002",
+      "name": "Esimerkki Palvelut Oy",
+      "industry": "Palvelut",
+      "net_income_eur": null,
+      "revenue_eur": 6700000,
+      "fiscal_year": 2025,
+      "source": "DEMODATA",
+      "large_cap": false
+    }
+  ],
+  "news": [],
+  "opportunities": [
+    {
+      "title": "Esimerkkihypoteesi: add-on-kartoitus",
+      "description": "Havainnollistava M&A-analyysikortti. Ei perustu todelliseen yritystietoon.",
+      "status": "DEMO · Ei vahvistettu"
+    }
+  ]
+}
