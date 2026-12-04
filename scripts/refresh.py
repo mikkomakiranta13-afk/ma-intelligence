@@ -1,15 +1,39 @@
 import json
-from pathlib import Path
 from datetime import datetime, timezone
-ROOT=Path(__file__).resolve().parents[1]
-source=json.loads((ROOT/'data/companies.json').read_text(encoding='utf-8'))
-companies=[]
-for c in source['companies']:
-    if c.get('large_cap') is True: continue
-    result=c.get('net_income_eur')
-    revenue=c.get('revenue_eur')
-    if (result is not None and result>=1_000_000) or (result is None and revenue is not None and revenue>=5_000_000):
-        companies.append(c)
-out={'updated_at':datetime.now(timezone.utc).isoformat(),'demo':True,'companies':companies,'news':[],'opportunities':[{'title':'Esimerkkihypoteesi: add-on-kartoitus','description':'Havainnollistava M&A-analyysikortti. Ei perustu todelliseen yritystietoon.','status':'DEMO · Ei vahvistettu'}]}
-(ROOT/'data/dashboard.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')
-print(f'Generated dashboard: {len(companies)} eligible demo companies')
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+
+
+def eligible(company):
+    revenue = company.get("revenue_eur")
+    return (
+        company.get("large_cap") is not True
+        and type(revenue) in (int, float)
+        and revenue >= 10_000_000
+    )
+
+
+def main():
+    source = json.loads((DATA / "companies.json").read_text(encoding="utf-8"))
+    companies = sorted(
+        (company for company in source["companies"] if eligible(company)),
+        key=lambda company: company["name"].casefold(),
+    )
+    output = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "demo": False,
+        "companies": companies,
+        "news": [],
+        "opportunities": [],
+    }
+    (DATA / "dashboard.json").write_text(
+        json.dumps(output, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Dashboard: {len(companies)} eligible companies")
+
+
+if __name__ == "__main__":
+    main()
