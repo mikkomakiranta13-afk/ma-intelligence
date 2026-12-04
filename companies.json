@@ -1,0 +1,45 @@
+{
+  "demo": false,
+  "companies": [
+    {
+      "id": "aallon-group",
+      "name": "Aallon Group Oyj",
+      "industry": "Taloushallintopalvelut",
+      "revenue_eur": 39600000,
+      "source": "https://aallon.fi/wp-content/uploads/2026/02/20250212_AALLON_Tilinpaatostiedote-2025.pdf",
+      "large_cap": false,
+      "fiscal_year": 2025,
+      "scope": "konserni"
+    },
+    {
+      "id": "lemonsoft",
+      "name": "Lemonsoft Oyj",
+      "industry": "Yritysohjelmistot",
+      "revenue_eur": 29454000,
+      "source": "https://investors.lemonsoft.fi/mfn_news/lemonsoft-oyjn-tilinpaatostiedote-1-1-31-12-2025-tilintarkastamaton-strategian-kirkastaminen-luo-perustan-kannattavalle-kasvulle/",
+      "large_cap": false,
+      "fiscal_year": 2025,
+      "scope": "konserni"
+    },
+    {
+      "id": "paulig",
+      "name": "Paulig Group",
+      "industry": "Elintarvikkeet ja juomat",
+      "revenue_eur": 1390000000,
+      "source": "https://www.pauliggroup.com/fi/uutishuone/pauligin-vuosikertomus-2025-julkaistu-vahva-kaksinumeroinen-kasvu-ja-isoja-edistysaskeleita-uudistavassa-viljelyssa",
+      "large_cap": false,
+      "fiscal_year": 2025,
+      "scope": "konserni"
+    },
+    {
+      "id": "tamtron",
+      "name": "Tamtron Group Oyj",
+      "industry": "Punnitusratkaisut",
+      "revenue_eur": 55666000,
+      "source": "https://sijoittajat.tamtron.com/tiedotteet/tamtron-group-oyjn-tilinpaatostiedote-1-1-31-12-2025-liikevaihto-uuteen-ennatykseen-vuonna-2025-toinen-vuosipuolisko-historian-vahvin/",
+      "large_cap": false,
+      "fiscal_year": 2025,
+      "scope": "konserni"
+    }
+  ]
+}

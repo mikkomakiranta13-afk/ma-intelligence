@@ -1,1 +1,50 @@
-let data={companies:[],news:[],opportunities:[]};let view='daily';const $=s=>document.querySelector(s);const eur=n=>n==null?'Ei saatavilla':(n/1e6).toLocaleString('fi-FI',{maximumFractionDigits:1})+' M€';const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const headings={daily:['Päivän havainnot','Seurattavat yritykset','Yritysten seuranta ja M&A-signaalit yhdessä näkymässä.'],screener:['Yritysseulonta','Yritystietokanta','Suodata tulos- ja liikevaihtokriteerien mukaan.'],opportunities:['M&A-mahdollisuudet','Mahdolliset transaktioteemat','Hypoteesit eivät ole vahvistettuja myyntiaikeita.'],profiles:['Yritysprofiilit','Yrityskohtaiset profiilit','Talousluvut, lähteet ja toimialat.']};function render(){const [title,section,desc]=headings[view];$('#heading').textContent=title;$('#sectionTitle').textContent=section;$('#sectionDescription').textContent=desc;$('#count').textContent=data.companies.length;$('#newsCount').textContent=data.news.length;$('#oppCount').textContent=data.opportunities.length;const q=$('#search').value.toLowerCase();const companies=data.companies.filter(c=>(c.name+' '+c.industry).toLowerCase().includes(q));if(view==='daily'||view==='screener'){$('#content').innerHTML='<table><thead><tr><th>Yritys</th><th>Toimiala</th><th>Tilikauden tulos</th><th>Liikevaihto</th><th>Tilikausi</th><th>Valintaperuste</th></tr></thead><tbody>'+companies.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.industry)}</td><td>${eur(c.net_income_eur)}</td><td>${eur(c.revenue_eur)}</td><td>${esc(c.fiscal_year)}</td><td><span class="badge">${c.net_income_eur==null?'Liikevaihto':'Tulos'}</span></td></tr>`).join('')+'</tbody></table>'}else if(view==='profiles'){$('#content').innerHTML='<div class="cards">'+companies.map(c=>`<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.industry)}<br>Tulos: ${eur(c.net_income_eur)}<br>Liikevaihto: ${eur(c.revenue_eur)}</p><div class="muted">Tilikausi: ${esc(c.fiscal_year)} · Lähde: ${esc(c.source)}</div></div>`).join('')+'</div>'}else{$('#content').innerHTML='<div class="cards">'+data.opportunities.filter(o=>o.title.toLowerCase().includes(q)).map(o=>`<div class="card"><h3>${esc(o.title)}</h3><p>${esc(o.description)}</p><div class="muted">${esc(o.status)}</div></div>`).join('')+'</div>'}if(!$('#content').textContent.trim())$('#content').textContent='Ei havaintoja.'}document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.nav .active')?.classList.remove('active');b.classList.add('active');view=b.dataset.view;$('#search').value='';render()}));$('#search').addEventListener('input',render);fetch('data/dashboard.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{data=d;render()}).catch(e=>{$('#content').textContent='Dataa ei voitu ladata: '+e.message});
+const $ = s => document.querySelector(s);
+let view = 'daily';
+let data = null;
+const headings = {
+  daily: ['Päivän havainnot', 'Seurattavat yritykset', 'Julkisista lähteistä koottu pilottiaineisto.'],
+  screener: ['Yritysseulonta', 'Yritystietokanta', 'Liikevaihto vähintään 10 M€. Suuret pörssiyhtiöt eivät kuulu seulontaan.'],
+  opportunities: ['M&A-mahdollisuudet', 'Mahdolliset transaktioteemat', 'M&A-analyysiä ei ole vielä kytketty.'],
+  profiles: ['Yritysprofiilit', 'Yrityskohtaiset profiilit', 'Liikevaihto, tilikausi ja lähteet.']
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => (n / 1e6).toLocaleString('fi-FI', {maximumFractionDigits: 2}) + ' M€';
+function sourceLink(source) {
+  try {
+    const u = new URL(source);
+    if (u.protocol === 'https:') return `<a style="color:inherit" href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">Yhtiön julkaisu</a>`;
+  } catch (_) {}
+  return esc(source || 'Ei ilmoitettu');
+}
+function render() {
+  const [title, section, desc] = headings[view];
+  $('#heading').textContent = title;
+  $('#sectionTitle').textContent = section;
+  $('#sectionDescription').textContent = desc;
+  if (!data) return;
+  $('#count').textContent = data.companies.length;
+  $('#newsCount').textContent = data.news.length;
+  $('#oppCount').textContent = data.opportunities.length;
+  if (view === 'opportunities') {
+    $('#content').textContent = 'Ei vielä analysoituja M&A-havaintoja.';
+    return;
+  }
+  const q = $('#search').value.trim().toLocaleLowerCase('fi-FI');
+  const rows = data.companies.filter(c => `${c.name} ${c.industry}`.toLocaleLowerCase('fi-FI').includes(q));
+  if (!rows.length) { $('#content').textContent = 'Ei hakua vastaavia yrityksiä.'; return; }
+  if (view === 'profiles') {
+    $('#content').innerHTML = '<div class="cards">'+rows.map(c => `<div class="card"><h3>${esc(c.name)}</h3><p>${esc(c.industry)}<br>Liikevaihto: ${eur(c.revenue_eur)}</p><div class="muted">Tilikausi: ${esc(c.fiscal_year)} · ${esc(c.scope || '')} · ${sourceLink(c.source)}</div></div>`).join('')+'</div>';
+  } else {
+    $('#content').innerHTML = '<table><thead><tr><th>Yritys</th><th>Toimiala</th><th>Liikevaihto</th><th>Tilikausi</th><th>Lähde</th></tr></thead><tbody>'+rows.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.industry)}</td><td>${eur(c.revenue_eur)}</td><td>${esc(c.fiscal_year)}</td><td>${sourceLink(c.source)}</td></tr>`).join('')+'</tbody></table>';
+  }
+}
+document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => {
+  document.querySelector('.nav .active')?.classList.remove('active');
+  button.classList.add('active');
+  view = button.dataset.view;
+  $('#search').value = '';
+  $('#search').hidden = view === 'opportunities';
+  render();
+}));
+$('#search').addEventListener('input', render);
+fetch('data/dashboard.json').then(r => { if (!r.ok) throw Error('HTTP '+r.status); return r.json(); }).then(d => { data = d; render(); }).catch(e => { $('#content').textContent = 'Dataa ei voitu ladata: '+e.message; });
