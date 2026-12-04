@@ -1,34 +1,45 @@
 {
+  "demo": false,
   "companies": [
     {
-      "id": "demo-001",
-      "name": "Esimerkki Teollisuus Oy",
-      "industry": "Teollisuus",
-      "net_income_eur": 1400000,
-      "revenue_eur": 12000000,
+      "id": "aallon-group",
+      "name": "Aallon Group Oyj",
+      "industry": "Taloushallintopalvelut",
+      "revenue_eur": 39600000,
       "fiscal_year": 2025,
-      "source": "DEMODATA",
-      "large_cap": false
+      "scope": "konserni",
+      "large_cap": false,
+      "source": "https://aallon.fi/wp-content/uploads/2026/02/20250212_AALLON_Tilinpaatostiedote-2025.pdf"
     },
     {
-      "id": "demo-002",
-      "name": "Esimerkki Palvelut Oy",
-      "industry": "Palvelut",
-      "net_income_eur": null,
-      "revenue_eur": 6700000,
+      "id": "lemonsoft",
+      "name": "Lemonsoft Oyj",
+      "industry": "Yritysohjelmistot",
+      "revenue_eur": 29454000,
       "fiscal_year": 2025,
-      "source": "DEMODATA",
-      "large_cap": false
+      "scope": "konserni",
+      "large_cap": false,
+      "source": "https://investors.lemonsoft.fi/mfn_news/lemonsoft-oyjn-tilinpaatostiedote-1-1-31-12-2025-tilintarkastamaton-strategian-kirkastaminen-luo-perustan-kannattavalle-kasvulle/"
     },
     {
-      "id": "demo-003",
-      "name": "Esimerkki Rajattu Oy",
-      "industry": "Teknologia",
-      "net_income_eur": 300000,
-      "revenue_eur": 9000000,
+      "id": "paulig",
+      "name": "Paulig Group",
+      "industry": "Elintarvikkeet ja juomat",
+      "revenue_eur": 1390000000,
       "fiscal_year": 2025,
-      "source": "DEMODATA",
-      "large_cap": false
+      "scope": "konserni",
+      "large_cap": false,
+      "source": "https://www.pauliggroup.com/fi/uutishuone/pauligin-vuosikertomus-2025-julkaistu-vahva-kaksinumeroinen-kasvu-ja-isoja-edistysaskeleita-uudistavassa-viljelyssa"
+    },
+    {
+      "id": "tamtron",
+      "name": "Tamtron Group Oyj",
+      "industry": "Punnitusratkaisut",
+      "revenue_eur": 55666000,
+      "fiscal_year": 2025,
+      "scope": "konserni",
+      "large_cap": false,
+      "source": "https://sijoittajat.tamtron.com/tiedotteet/tamtron-group-oyjn-tilinpaatostiedote-1-1-31-12-2025-liikevaihto-uuteen-ennatykseen-vuonna-2025-toinen-vuosipuolisko-historian-vahvin/"
     }
   ]
 }
