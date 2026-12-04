@@ -1,0 +1,71 @@
+name: Testaa PRH:n tilinpäätöshaku
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tarkista neljän pilottiyrityksen tilinpäätökset
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          api = "https://avoindata.prh.fi/opendata-xbrl-api/v3"
+          companies = {
+              "Aallon Group Oyj": "2931805-5",
+              "Lemonsoft Oyj": "2017863-1",
+              "Paulig Ab": "0112563-0",
+              "Tamtron Group Oyj": "2425617-4",
+          }
+
+          def get(path, accept, **query):
+              url = f"{api}/{path}?{urlencode(query)}"
+              request = Request(url, headers={"Accept": accept})
+              with urlopen(request, timeout=20) as response:
+                  return response.read()
+
+          results = []
+          errors = 0
+
+          for name, bid in companies.items():
+              try:
+                  body = get("financials", "application/json", businessId=bid)
+                  periods = json.loads(body)["financials"]
+                  dates = [
+                      row["financialDate"] for row in periods
+                      if row["businessId"] == bid
+                  ]
+                  if not dates:
+                      result = "Ei rakenteista tilinpäätöstä PRH:n rajapinnassa"
+                  else:
+                      latest = max(dates)
+                      document = get(
+                          "financial", "text/xml",
+                          businessId=bid, financialDate=latest,
+                      )
+                      if not document.strip():
+                          raise ValueError("Tyhjä tilinpäätöstiedosto")
+                      result = f"{latest}: tiedosto ladattu, liikevaihtoa ei vielä poimittu"
+              except (OSError, ValueError, KeyError, TypeError) as error:
+                  errors += 1
+                  result = f"Haku epäonnistui: {error}"
+
+              line = f"{name} ({bid}): {result}"
+              results.append(line)
+              print(line)
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## PRH:n tilinpäätöshaku\n\n")
+              summary.write("\n".join(f"- {line}" for line in results) + "\n")
+
+          if errors:
+              raise SystemExit(1)
+          PY
